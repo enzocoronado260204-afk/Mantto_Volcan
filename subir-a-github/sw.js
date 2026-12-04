@@ -1,6 +1,6 @@
 // Service worker: permite abrir la app instalada aunque no haya señal.
 // Si cambias index.html, sube también este archivo cambiando VERSION.
-const VERSION = "mantto-v1";
+const VERSION = "mantto-v3";
 const ARCHIVOS = [
   "./", "./index.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png",

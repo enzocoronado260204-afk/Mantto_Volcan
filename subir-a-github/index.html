@@ -145,12 +145,13 @@
     border-radius: 10px; font-size: 1.1rem; color: var(--error); cursor: pointer;
   }
   /* Tipo de trabajo (botones tipo chip) */
-  .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .opciones { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
   .opcion { margin: 0; font-weight: 600; cursor: pointer; }
   .opcion input, .estado input { position: absolute; opacity: 0; pointer-events: none; }
   .opcion span {
     display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px;
     border: 1.5px solid var(--linea); border-radius: 10px; background: #fafbfc; font-size: .92rem; text-align: center; padding: 6px;
+    line-height: 1.15; overflow-wrap: anywhere;
   }
   .opcion input:checked + span { background: var(--grafito); border-color: var(--grafito); color: #fff; }
   .opcion input:focus-visible + span, .estado input:focus-visible + span { outline: 2px solid var(--acento); }
@@ -417,8 +418,9 @@ const EQUIPOS = {
       "BOM-0059-TI · Posición 03"
     ]
   },
-  Compresoras: ["Compresora C-01", "Compresora C-02", "Compresora C-03"],
-  Soldadura:   ["Mina", "Gestión Humana", "Geología", "Geomecánica"]
+  Compresoras: ["Compresor 01", "Compresor 02"],
+  Soldadura:   ["Mina", "Gestión Humana", "Geología", "Geomecánica",
+                "Seguridad", "Medio Ambiente", "Proyectos", "Logística"]
 };
 
 // Técnicos del área (aparecen en los desplegables)
@@ -432,7 +434,7 @@ const AREAS_CON_BACKLOG = ["Bombas", "Compresoras"];
 const MAX_REPUESTOS = 5;
 
 // Tipos de trabajo
-const TIPOS_TRABAJO = ["Preventivo", "Correctivo", "Inspección", "Lubricación"];
+const TIPOS_TRABAJO = ["Preventivo", "Correctivo", "Inspección/Lubricación"];
 
 // Estado del equipo al terminar (semáforo)
 const ESTADOS = [
@@ -445,7 +447,7 @@ const ESTADOS = [
 const AREAS = [
   { id: "Bombas",      icono: "bomba",      sub: "Bombeo de agua · NV 05 / 10 / 11" },
   { id: "Compresoras", icono: "compresora", sub: "Aire comprimido · incluye horómetro" },
-  { id: "Soldadura",   icono: "soldadura",  sub: "Mina · G. Humana · Geología · Geomecánica" }
+  { id: "Soldadura",   icono: "soldadura",  sub: "Mina · Geología · Seguridad · Proyectos y más" }
 ];
 
 /* ===================================================================== */
@@ -531,7 +533,7 @@ function iniciar() {
   if (TECNICOS.includes(ultimo)) selTec.value = ultimo;
 
   document.getElementById("opcTipo").innerHTML = TIPOS_TRABAJO.map(t =>
-    `<label class="opcion"><input type="radio" name="tipo" value="${t}"><span>${t}</span></label>`).join("");
+    `<label class="opcion"><input type="radio" name="tipo" value="${t}"><span>${t.replace("/", " / ")}</span></label>`).join("");
   document.getElementById("opcEstado").innerHTML = ESTADOS.map(e =>
     `<label class="estado" style="${estiloEstado(e.nombre)}"><input type="radio" name="estadoEq" value="${e.nombre}"><span>${e.nombre}</span></label>`).join("");
   actualizarPendientes();
